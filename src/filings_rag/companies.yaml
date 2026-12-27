@@ -1,0 +1,13 @@
+# Companies whose annual reports (10-K) make up the corpus.
+filings_per_company: 3
+companies:
+  - {ticker: AAPL, industry: technology}
+  - {ticker: MSFT, industry: technology}
+  - {ticker: NVDA, industry: semiconductors}
+  - {ticker: TSLA, industry: automotive}
+  - {ticker: COST, industry: retail}
+  - {ticker: KO, industry: beverages}
+  - {ticker: JNJ, industry: healthcare}
+  - {ticker: XOM, industry: energy}
+  - {ticker: CAT, industry: machinery}
+  - {ticker: V, industry: payments}
