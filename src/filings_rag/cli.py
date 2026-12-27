@@ -5,7 +5,7 @@ import typer
 from filings_rag.config import Settings, load_corpus
 from filings_rag.download import download as run_download
 from filings_rag.download import html_path, load_filings
-from filings_rag.parse import find_problems, parse_sections, save_sections
+from filings_rag.parse import ITEM_TITLES, find_moved, find_problems, parse_sections, save_sections
 
 app = typer.Typer(help=__doc__, no_args_is_help=True)
 
@@ -42,6 +42,8 @@ def parse() -> None:
         problems = find_problems(sections)
         flagged += bool(problems)
         status = "; ".join(problems) or "ok"
+        for item, place in find_moved(sections).items():
+            status += f" (Item {item} content is in {place}, {ITEM_TITLES[place]})"
         typer.echo(f"{meta.ticker} {meta.period_end}: {len(sections)} sections, {status}")
 
     typer.echo(f"\n{len(filings) - flagged} of {len(filings)} filings parsed cleanly")

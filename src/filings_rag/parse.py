@@ -32,11 +32,26 @@ ITEM_TITLES = {
     "14": "Principal Accountant Fees and Services",
     "15": "Exhibits and Financial Statement Schedules",
     "16": "Form 10-K Summary",
+    # Not an SEC item: ExxonMobil puts its financial pages after Item 16 under this heading.
+    "F": "Financial Section",
 }
+ITEM_ORDER = {item: position for position, item in enumerate(ITEM_TITLES)}
 
 # Most answers come from these sections. A short one usually means that parsing
 # failed, or that the text lives elsewhere and the item only points to it.
 MIN_CHARS = {"1": 5_000, "1A": 10_000, "7": 10_000, "8": 20_000}
+
+# Some companies leave Item 7 or 8 as a one-line pointer and put the content elsewhere.
+# For each: the sections it can move to, and words that show it is really there.
+MOVED_TO = {
+    "7": (("F",), "results of operations"),
+    "8": (("15", "F"), "balance sheet"),
+}
+
+FINANCIAL_SECTION = re.compile(r"^\W*FINANCIAL SECTION\W*$", re.MULTILINE)
+# Markdown escapes such as "10\-K" would stop searches and quotes from matching.
+# Escaped pipes stay, because an unescaped one would add a table column.
+MARKDOWN_ESCAPE = re.compile(r"\\([\\`*_{}\[\]()#+\-.!~<>$&])")
 
 
 class Section(BaseModel):
@@ -46,11 +61,6 @@ class Section(BaseModel):
     item: str
     title: str
     text: str
-
-
-def item_order(item: str) -> tuple[int, str]:
-    number, letter = re.fullmatch(r"(\d+)([A-Z]?)", item).groups()
-    return int(number), letter
 
 
 def parse_sections(html: str, meta: FilingMeta) -> list[Section]:
@@ -63,10 +73,15 @@ def parse_sections(html: str, meta: FilingMeta) -> list[Section]:
         item = (section.item or "").upper()
         if item not in ITEM_TITLES:
             continue
-        text = section.markdown().strip()
+        text = MARKDOWN_ESCAPE.sub(r"\1", section.markdown()).strip()
         # If an item is detected twice, keep the longer text.
         if len(text) > len(texts.get(item, "")):
             texts[item] = text
+
+    if match := FINANCIAL_SECTION.search(texts.get("16", "")):
+        texts["F"] = texts["16"][match.start() :].strip()
+        texts["16"] = texts["16"][: match.start()].strip()
+
     return [
         Section(
             ticker=meta.ticker,
@@ -76,15 +91,33 @@ def parse_sections(html: str, meta: FilingMeta) -> list[Section]:
             title=ITEM_TITLES[item],
             text=texts[item],
         )
-        for item in sorted(texts, key=item_order)
+        for item in sorted(texts, key=ITEM_ORDER.__getitem__)
     ]
+
+
+def find_moved(sections: list[Section]) -> dict[str, str]:
+    """Map each key item that only points elsewhere to the section holding its content."""
+    texts = {s.item: s.text for s in sections}
+    moved = {}
+    for item, (places, evidence) in MOVED_TO.items():
+        if len(texts.get(item, "")) >= MIN_CHARS[item]:
+            continue
+        for place in places:
+            text = texts.get(place, "")
+            if len(text) >= MIN_CHARS[item] and evidence in text.lower():
+                moved[item] = place
+                break
+    return moved
 
 
 def find_problems(sections: list[Section]) -> list[str]:
     """Describe key sections that are missing or suspiciously short."""
     lengths = {s.item: len(s.text) for s in sections}
+    moved = find_moved(sections)
     problems = []
     for item, minimum in MIN_CHARS.items():
+        if item in moved:
+            continue
         if item not in lengths:
             problems.append(f"Item {item} is missing")
         elif lengths[item] < minimum:

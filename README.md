@@ -28,7 +28,7 @@ filings parse      # split them into sections in data/sections/ and flag any tha
 
 `filings parse` checks the four sections that hold most answers: Business (Item 1), Risk Factors (1A), Management's Discussion (7) and Financial Statements (8). It lists any that are missing or very short, and exits with an error if it finds one.
 
-A short section isn't always a parsing mistake. Some companies put their financial statements at the end of the report, and Item 8 only points to them.
+Some companies leave Item 7 or 8 as a one-line pointer. Nvidia puts its financial statements in Item 15, and ExxonMobil's 2023 report puts both items in a Financial Section after Item 16. `filings parse` says where the content is in those cases, and the text stays under the section where it appears in the report.
 
 ## Tests
 
