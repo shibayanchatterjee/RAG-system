@@ -6,3 +6,4 @@ __pycache__/
 .env
 # downloaded filings and parsed output (root only)
 /data/
+.idea/
