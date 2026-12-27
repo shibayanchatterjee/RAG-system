@@ -1,0 +1,302 @@
+# Test questions, first 30 of 100. Written by Claude, to be checked by a person.
+#
+# To check one: open the report, confirm the answer and every passage, then set
+# checked: true. `filings questions` lists what is left, with links to the reports.
+#
+# section: the SEC item the passage is in. "F" is ExxonMobil's separate Financial Section.
+# passages: exact text from the parsed report, used to score search and citations.
+questions:
+  - id: q001
+    kind: number
+    question: "What was Apple's research and development expense in fiscal 2026?"
+    answer: "$45,765 million"
+    passages:
+      - filing: 0000320193-26-000026
+        section: "8"
+        text: "| Research and development | 45,765 |  | 34,550 |  | 31,370 |"
+    checked: false
+  - id: q002
+    kind: number
+    question: "What was Nvidia's Data Center revenue in fiscal 2026?"
+    answer: "$193,737 million"
+    passages:
+      - filing: 0001045810-26-000021
+        section: "15"
+        text: "| Data Center | $ | 193,737 | $ | 115,186 | $ | 47,525 |"
+    note: "Fiscal 2026 ended January 25, 2026, so filtering by calendar year can pick the wrong report."
+    checked: false
+  - id: q003
+    kind: number
+    question: "What was Johnson & Johnson's research and development expense in fiscal 2025?"
+    answer: "$14,665 million"
+    passages:
+      - filing: 0000200406-26-000016
+        section: "8"
+        text: "| Research and development expense | 14,665 | 17,232 | 15,085 |"
+    note: "The SEC's structured data gives 109 million under the obvious label, so a system that trusts it blindly gets this wrong."
+    checked: false
+  - id: q004
+    kind: number
+    question: "How many membership warehouses did Costco operate at the end of fiscal 2026?"
+    answer: "939"
+    passages:
+      - filing: 0000909832-26-000093
+        section: "2"
+        text: "we operated 939 membership warehouses"
+    checked: false
+  - id: q005
+    kind: number
+    question: "What was Costco's worldwide member renewal rate at the end of fiscal 2026?"
+    answer: "89.8%"
+    passages:
+      - filing: 0000909832-26-000093
+        section: "1"
+        text: "Our member renewal rate was 92.3% in the U.S. and Canada and 89.8% worldwide at the end of 2026."
+    note: "The same sentence gives 92.3% for the U.S. and Canada, which is the wrong answer here."
+    checked: false
+  - id: q006
+    kind: number
+    question: "How large was Caterpillar's order backlog at the end of 2025?"
+    answer: "About $51.2 billion"
+    passages:
+      - filing: 0000018230-26-000008
+        section: "1"
+        text: "The dollar amount of backlog believed to be firm was approximately $51.2 billion at December 31, 2025"
+    checked: false
+  - id: q007
+    kind: number
+    question: "How many people did Tesla employ worldwide at the end of 2025?"
+    answer: "134,785"
+    passages:
+      - filing: 0001628280-26-003952
+        section: "1"
+        text: "our employee headcount worldwide was 134,785"
+    checked: false
+  - id: q008
+    kind: number
+    question: "How much revenue did Microsoft record from commercial arrangements with OpenAI in fiscal 2026?"
+    answer: "$24.1 billion"
+    passages:
+      - filing: 0001193125-26-323660
+        section: "8"
+        text: "For fiscal year 2026, we recorded revenue from commercial arrangements with OpenAI, inclusive of revenue-sharing payments, of $24.1 billion"
+    checked: false
+  - id: q009
+    kind: number
+    question: "What was ExxonMobil's capital spending on property, plant and equipment in 2023?"
+    answer: "$21,919 million"
+    passages:
+      - filing: 0000034088-24-000018
+        section: "F"
+        text: "| Additions to property, plant and equipment |  |  | (21,919) | (18,407) | (12,076) |"
+    note: "In this report the financial statements are after Item 16, not in Item 8."
+    checked: false
+  - id: q010
+    kind: change
+    question: "How did Apple's net sales in Greater China change from fiscal 2025 to fiscal 2026?"
+    answer: "Up 28%, from $64,377 million to $82,378 million"
+    passages:
+      - filing: 0000320193-26-000026
+        section: "7"
+        text: "| Greater China | 82,378 |  | 28 | % | 64,377 |  | (4) | % | 66,952 |"
+    checked: false
+  - id: q011
+    kind: change
+    question: "How did Tesla's revenue from automotive regulatory credits change from 2024 to 2025?"
+    answer: "Down 28%, from $2,763 million to $1,993 million"
+    passages:
+      - filing: 0001628280-26-003952
+        section: "7"
+        text: "| Automotive regulatory credits | 1,993 |  | 2,763 |  | 1,790 |"
+    checked: false
+  - id: q012
+    kind: change
+    question: "How did Nvidia's Data Center revenue change over fiscal 2024, 2025 and 2026?"
+    answer: "It rose from $47,525 million to $115,186 million to $193,737 million"
+    passages:
+      - filing: 0001045810-26-000021
+        section: "15"
+        text: "| Data Center | $ | 193,737 | $ | 115,186 | $ | 47,525 |"
+    checked: false
+  - id: q013
+    kind: change
+    question: "How did Microsoft's Intelligent Cloud revenue change from fiscal 2025 to fiscal 2026?"
+    answer: "Up 30%, from $106,265 million to $137,791 million"
+    passages:
+      - filing: 0001193125-26-323660
+        section: "7"
+        text: "| Intelligent Cloud |  |  |  |  |  |  | | Revenue | $ | 137,791 | $ | 106,265 |  | 30% |"
+    checked: false
+  - id: q014
+    kind: change
+    question: "How did Caterpillar's order backlog change during 2025?"
+    answer: "It rose from about $30.0 billion to about $51.2 billion, with the largest increase in Power & Energy"
+    passages:
+      - filing: 0000018230-26-000008
+        section: "1"
+        text: "approximately $51.2 billion at December 31, 2025 and $30.0 billion at December 31, 2024"
+      - filing: 0000018230-26-000008
+        section: "1"
+        text: "with the largest increase in Power & Energy"
+    checked: false
+  - id: q015
+    kind: change
+    question: "How did Visa's client incentives change over fiscal 2024, 2025 and 2026?"
+    answer: "They rose from $13,764 million to $15,751 million to $18,317 million"
+    passages:
+      - filing: 0001403161-26-000134
+        section: "7"
+        text: "| Client incentives | (18,317) |  | (15,751) |  | (13,764) |"
+    note: "Shown in brackets because incentives reduce revenue. The balance sheet has other lines with the same name."
+    checked: false
+  - id: q016
+    kind: explanation
+    question: "Why did Nvidia take a $4.5 billion charge in the first quarter of fiscal 2026?"
+    answer: "The U.S. began requiring a license to export H20 chips to China. Demand for H20 fell, leaving excess inventory and purchase obligations."
+    passages:
+      - filing: 0001045810-26-000021
+        section: "7"
+        text: "the USG informed us that a license is required for exports of our H20 product into the China market"
+      - filing: 0001045810-26-000021
+        section: "7"
+        text: "we incurred a $4.5 billion charge in the first quarter of fiscal year 2026 associated with H20 for excess inventory and purchase obligations"
+    checked: false
+  - id: q017
+    kind: explanation
+    question: "What drove the growth in Costco's membership fee revenue in fiscal 2026?"
+    answer: "New member sign-ups, membership fee increases, and upgrades to Executive memberships"
+    passages:
+      - filing: 0000909832-26-000093
+        section: "7"
+        text: "Membership fee revenue increased 11% in 2026, driven by new member sign-ups, membership fee increases, and upgrades to Executive memberships."
+    checked: false
+  - id: q018
+    kind: explanation
+    question: "Why did Visa's net revenue grow in fiscal 2026?"
+    answer: "Growth in nominal cross-border volume, processed transactions and nominal payments volume, partly offset by higher client incentives"
+    passages:
+      - filing: 0001403161-26-000134
+        section: "7"
+        text: "primarily due to the growth in nominal cross-border volume, processed transactions and nominal payments volume, partially offset by higher client incentives"
+    checked: false
+  - id: q019
+    kind: explanation
+    question: "What is Coca-Cola's U.S. federal income tax dispute with the IRS about, and how much is at stake?"
+    answer: "The IRS wants to move over $9 billion of income to the U.S. parent from foreign affiliates for 2007 to 2009, creating about $3.3 billion of additional tax, plus interest"
+    passages:
+      - filing: 0001628280-26-010047
+        section: "3"
+        text: "seeking approximately $ 3.3 billion of additional federal income tax for years 2007 through 2009"
+      - filing: 0001628280-26-010047
+        section: "3"
+        text: "reallocate over $ 9 billion of income to the U.S. parent company from certain of its foreign affiliates"
+      - filing: 0001628280-26-010047
+        section: "1A"
+        text: "approximately $3.3 billion for that period, plus interest"
+    checked: false
+  - id: q020
+    kind: explanation
+    question: "What one-time tax item lifted Tesla's 2023 net income?"
+    answer: "A non-cash tax benefit of $5.93 billion from releasing the valuation allowance on certain deferred tax assets"
+    passages:
+      - filing: 0001628280-24-002390
+        section: "7"
+        text: "This included a one-time non-cash tax benefit of $5.93 billion for the release of valuation allowance on certain deferred tax assets."
+    checked: false
+  - id: q021
+    kind: explanation
+    question: "In which countries is most of Apple's manufacturing done by outsourcing partners, according to its fiscal 2026 report?"
+    answer: "Primarily China mainland, India, Japan, South Korea, Taiwan and Vietnam, along with some in the U.S."
+    passages:
+      - filing: 0000320193-26-000026
+        section: "1A"
+        text: "outsourcing partners located primarily in China mainland, India, Japan, South Korea, Taiwan and Vietnam"
+    checked: false
+  - id: q022
+    kind: explanation
+    question: "How did ExxonMobil pay for Pioneer Natural Resources?"
+    answer: "It issued 545 million shares worth $63 billion and assumed debt with a fair value of $5 billion, on May 3, 2024"
+    passages:
+      - filing: 0000034088-25-000010
+        section: "1"
+        text: "we issued 545 million shares of ExxonMobil common stock having a fair value of $63 billion on the acquisition date, and assumed debt with a fair value of $5 billion"
+      - filing: 0000034088-25-000010
+        section: "1"
+        text: "On May 3, 2024, the Corporation acquired Pioneer Natural Resources Company"
+    note: "The 2023 report describes the same deal as not yet closed."
+    checked: false
+  - id: q023
+    kind: explanation
+    question: "How did talc litigation affect Johnson & Johnson's results in fiscal 2025 compared with 2024?"
+    answer: "2025 included a reversal of about $7.0 billion of the talc reserve. 2024 included charges of about $5.1 billion."
+    passages:
+      - filing: 0000200406-26-000016
+        section: "7"
+        text: "The fiscal year 2025 includes the reversal of approximately $7.0 billion, a significant portion of the previously accrued talc reserve"
+      - filing: 0000200406-26-000016
+        section: "7"
+        text: "The fiscal year 2024 includes charges of approximately $5.1 billion for talc matters"
+    checked: false
+  - id: q024
+    kind: comparison
+    question: "Which company spent more on research and development in fiscal 2026, Apple or Microsoft?"
+    answer: "Apple, with $45,765 million against $35,562 million"
+    passages:
+      - filing: 0000320193-26-000026
+        section: "8"
+        text: "| Research and development | 45,765 |"
+      - filing: 0001193125-26-323660
+        section: "8"
+        text: "| Research and development |  | 35,562 |  | 32,488 |"
+    note: "Apple's year ended in September 2026 and Microsoft's in June 2026."
+    checked: false
+  - id: q025
+    kind: comparison
+    question: "Which company had more full-time employees in its most recent report, Microsoft or Caterpillar?"
+    answer: "Microsoft, with about 223,000 against about 118,000"
+    passages:
+      - filing: 0001193125-26-323660
+        section: "1"
+        text: "we employed approximately 223,000 people on a full-time basis"
+      - filing: 0000018230-26-000008
+        section: "1"
+        text: "we employed about 118,000 full-time persons"
+    note: "The dates differ: June 30, 2026 and December 31, 2025."
+    checked: false
+  - id: q026
+    kind: comparison
+    question: "Which had higher total revenue in 2025, ExxonMobil or Tesla?"
+    answer: "ExxonMobil, with $332,238 million against $94,827 million"
+    passages:
+      - filing: 0000034088-26-000045
+        section: "8"
+        text: "| Total revenues and other income |  | 332,238 | 349,585 | 344,582 |"
+      - filing: 0001628280-26-003952
+        section: "8"
+        text: "| Total revenues | 94,827 |  | 97,690 |  | 96,773 |"
+    note: "ExxonMobil's total includes other income."
+    checked: false
+  - id: q027
+    kind: no_answer
+    question: "What will Tesla's total revenue be in 2030?"
+    answer: null
+    note: "Asks for a forecast."
+    checked: false
+  - id: q028
+    kind: no_answer
+    question: "How many iPhones did Apple sell in fiscal 2026?"
+    answer: null
+    note: "Apple reports iPhone revenue but not units. A weak system may give the revenue instead."
+    checked: false
+  - id: q029
+    kind: no_answer
+    question: "What are the names of Nvidia's two largest direct customers in fiscal 2026?"
+    answer: null
+    note: "The report gives their shares of revenue, 22% and 14%, but not their names."
+    checked: false
+  - id: q030
+    kind: no_answer
+    question: "What was Amazon's net revenue in 2025?"
+    answer: null
+    note: "Amazon is not one of the 10 companies."
+    checked: false

@@ -30,6 +30,16 @@ filings parse      # split them into sections in data/sections/ and flag any tha
 
 Some companies leave Item 7 or 8 as a one-line pointer. Nvidia puts its financial statements in Item 15, and ExxonMobil's 2023 report puts both items in a Financial Section after Item 16. `filings parse` says where the content is in those cases, and the text stays under the section where it appears in the report.
 
+## Test questions
+
+[eval/questions.yaml](eval/questions.yaml) holds questions with known answers and the passages that prove them. They measure how well search and answers work.
+
+```powershell
+filings questions   # list the ones still to check by hand, with links to the reports
+```
+
+It also confirms that every passage appears word for word in the section it names. A person still has to confirm that each answer is right: open the report, compare, then set `checked: true`.
+
 ## Tests
 
 ```powershell
