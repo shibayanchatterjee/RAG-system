@@ -1,15 +1,13 @@
 """Command line: `filings download`, then `filings parse`."""
 
 from pathlib import Path
-from filings_rag.index import index as run_index
-from filings_rag.search import search as run_search
-from filings_rag.score import format_table, score_search
 
 import typer
 
 from filings_rag.config import Settings, load_corpus
 from filings_rag.download import download as run_download
 from filings_rag.download import html_path, load_filings
+from filings_rag.index import index as run_index
 from filings_rag.parse import (
     ITEM_TITLES,
     find_moved,
@@ -19,6 +17,8 @@ from filings_rag.parse import (
     save_sections,
 )
 from filings_rag.questions import find_missing_passages, load_questions
+from filings_rag.score import format_table, score_search
+from filings_rag.search import search as run_search
 
 app = typer.Typer(help=__doc__, no_args_is_help=True)
 
@@ -79,7 +79,9 @@ def questions(path: Path = Path("eval/questions.yaml")) -> None:
         typer.echo(f"  Answer: {q.answer or 'not in the filings'}")
         for p in q.passages:
             url = filings[p.filing].url if p.filing in filings else "report not downloaded"
-            typer.echo(f"  Section {p.section}: {p.text}\n    {url}")
+            for i, place in enumerate(p.places):
+                typer.echo(f"  {'or ' if i else ''}Section {place.section}: {place.text}")
+            typer.echo(f"    {url}")
         if q.note:
             typer.echo(f"  Note: {q.note}")
 
@@ -90,6 +92,7 @@ def questions(path: Path = Path("eval/questions.yaml")) -> None:
     if missing:
         raise typer.Exit(1)
 
+
 @app.command()
 def index() -> None:
     """Embed chunks with Ollama and store them in Postgres."""
@@ -97,12 +100,14 @@ def index() -> None:
     for line in run_index(settings):
         typer.echo(line)
 
+
 @app.command()
 def search(question: str, k: int = 5) -> None:
     """Print the chunks closest in meaning to a question."""
     for hit in run_search(question, Settings(), k):
         typer.echo(f"\n{hit.score:.3f} {hit.ticker} {hit.period_end} Item {hit.section}")
         typer.echo(f"  {' '.join(hit.text.split())[:300]}")
+
 
 @app.command()
 def score(path: Path = Path("eval/questions.yaml"), k: int = 5) -> None:
@@ -115,5 +120,7 @@ def score(path: Path = Path("eval/questions.yaml"), k: int = 5) -> None:
     typer.echo(f"\nPassage not found in the top {k}:")
     for s in scores:
         if s.passage < 1:
-            typer.echo(f"  {s.id} filing {s.filing:.0%}, section {s.section:.0%}, passage {s.passage:.0%}")
+            typer.echo(
+                f"  {s.id} filing {s.filing:.0%}, section {s.section:.0%}, passage {s.passage:.0%}"
+            )
     typer.echo(f"\n{sum(q.checked for q in items)} of {len(items)} questions checked by hand")

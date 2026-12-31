@@ -5,6 +5,8 @@
 #
 # section: the SEC item the passage is in. "F" is ExxonMobil's separate Financial Section.
 # passages: exact text from the parsed report, used to score search and citations.
+# also: other places in the same filing that prove the same thing. Finding any one counts.
+#   Rounded figures (such as "$14.7 billion" for 14,665 million) are left out.
 questions:
   - id: q001
     kind: number
@@ -14,6 +16,9 @@ questions:
       - filing: 0000320193-26-000026
         section: "8"
         text: "| Research and development | 45,765 |  | 34,550 |  | 31,370 |"
+        also:
+          - section: "7"
+            text: "| Research and development | $ | 45,765 |"
     checked: false
   - id: q002
     kind: number
@@ -33,6 +38,9 @@ questions:
       - filing: 0000200406-26-000016
         section: "8"
         text: "| Research and development expense | 14,665 | 17,232 | 15,085 |"
+        also:
+          - section: "7"
+            text: "| Total research and development expense | $14,665 |"
     note: "The SEC's structured data gives 109 million under the obvious label, so a system that trusts it blindly gets this wrong."
     checked: false
   - id: q004
@@ -43,6 +51,11 @@ questions:
       - filing: 0000909832-26-000093
         section: "2"
         text: "we operated 939 membership warehouses"
+        also:
+          - section: "1"
+            text: "Costco operated 939, 914, and 890 warehouses worldwide at August 30, 2026"
+          - section: "8"
+            text: "At August 30, 2026, Costco operated 939 warehouses worldwide"
     checked: false
   - id: q005
     kind: number
@@ -52,6 +65,9 @@ questions:
       - filing: 0000909832-26-000093
         section: "1"
         text: "Our member renewal rate was 92.3% in the U.S. and Canada and 89.8% worldwide at the end of 2026."
+        also:
+          - section: "7"
+            text: "At the end of 2026, member renewal rates were 92.3% in the U.S. and Canada and 89.8% worldwide"
     note: "The same sentence gives 92.3% for the U.S. and Canada, which is the wrong answer here."
     checked: false
   - id: q006
@@ -99,6 +115,9 @@ questions:
       - filing: 0000320193-26-000026
         section: "7"
         text: "| Greater China | 82,378 |  | 28 | % | 64,377 |  | (4) | % | 66,952 |"
+        also:
+          - section: "8"
+            text: "| China (1) | 82,378 | | 64,377 | | 66,952 |"
     checked: false
   - id: q011
     kind: change
@@ -108,6 +127,9 @@ questions:
       - filing: 0001628280-26-003952
         section: "7"
         text: "| Automotive regulatory credits | 1,993 |  | 2,763 |  | 1,790 |"
+        also:
+          - section: "8"
+            text: "| Automotive regulatory credits | 1,993 | | 2,763 | | 1,790 |"
     checked: false
   - id: q012
     kind: change
@@ -126,6 +148,9 @@ questions:
       - filing: 0001193125-26-323660
         section: "7"
         text: "| Intelligent Cloud |  |  |  |  |  |  | | Revenue | $ | 137,791 | $ | 106,265 |  | 30% |"
+        also:
+          - section: "8"
+            text: "| Intelligent Cloud | | | | | | | | Revenue | $ | 137,791 | $ | 106,265 | $ | 87,464 |"
     checked: false
   - id: q014
     kind: change
@@ -147,6 +172,9 @@ questions:
       - filing: 0001403161-26-000134
         section: "7"
         text: "| Client incentives | (18,317) |  | (15,751) |  | (13,764) |"
+        also:
+          - section: "8"
+            text: "| Client incentives | (18,317) | | (15,751) | | (13,764) |"
     note: "Shown in brackets because incentives reduce revenue. The balance sheet has other lines with the same name."
     checked: false
   - id: q016
@@ -157,9 +185,19 @@ questions:
       - filing: 0001045810-26-000021
         section: "7"
         text: "the USG informed us that a license is required for exports of our H20 product into the China market"
+        also:
+          - section: "1"
+            text: "the USG informed us that it requires a license for export to China (including Hong Kong and Macau) and D:5 countries, or to companies headquartered or with an ultimate parent therein, of our H20 integrated circuits"
+          - section: "1A"
+            text: "the USG informed us that it requires a license for export to China (including Hong Kong and Macau) and D:5 countries, or to companies headquartered or with an ultimate parent therein, of our H20 integrated circuits"
       - filing: 0001045810-26-000021
         section: "7"
         text: "we incurred a $4.5 billion charge in the first quarter of fiscal year 2026 associated with H20 for excess inventory and purchase obligations"
+        also:
+          - section: "1"
+            text: "we incurred a $4.5 billion charge in the first quarter of fiscal year 2026 associated with H20 for excess inventory and purchase obligations"
+          - section: "1A"
+            text: "we incurred a $4.5 billion charge in the first quarter of fiscal year 2026 associated with H20 for excess inventory and purchase obligations"
     checked: false
   - id: q017
     kind: explanation
@@ -169,6 +207,9 @@ questions:
       - filing: 0000909832-26-000093
         section: "7"
         text: "Membership fee revenue increased 11% in 2026, driven by new member sign-ups, membership fee increases, and upgrades to Executive memberships."
+        also:
+          - section: "7"
+            text: "Membership fee revenue increased 11% to $5,907, driven by new member sign-ups, membership fee increases, and upgrades to Executive membership"
     checked: false
   - id: q018
     kind: explanation
@@ -187,9 +228,15 @@ questions:
       - filing: 0001628280-26-010047
         section: "3"
         text: "seeking approximately $ 3.3 billion of additional federal income tax for years 2007 through 2009"
+        also:
+          - section: "8"
+            text: "seeking approximately $ 3.3 billion of additional federal income tax for years 2007 through 2009"
       - filing: 0001628280-26-010047
         section: "3"
         text: "reallocate over $ 9 billion of income to the U.S. parent company from certain of its foreign affiliates"
+        also:
+          - section: "8"
+            text: "reallocate over $ 9 billion of income to the U.S. parent company from certain of its foreign affiliates"
       - filing: 0001628280-26-010047
         section: "1A"
         text: "approximately $3.3 billion for that period, plus interest"
@@ -211,6 +258,9 @@ questions:
       - filing: 0000320193-26-000026
         section: "1A"
         text: "outsourcing partners located primarily in China mainland, India, Japan, South Korea, Taiwan and Vietnam"
+        also:
+          - section: "8"
+            text: "manufactured by outsourcing partners that are located primarily in China mainland, India, Japan, South Korea, Taiwan and Vietnam"
     checked: false
   - id: q022
     kind: explanation
@@ -220,9 +270,23 @@ questions:
       - filing: 0000034088-25-000010
         section: "1"
         text: "we issued 545 million shares of ExxonMobil common stock having a fair value of $63 billion on the acquisition date, and assumed debt with a fair value of $5 billion"
+        also:
+          - section: "7"
+            text: "we issued 545 million shares of ExxonMobil common stock having a fair value of $63 billion on the acquisition date, and assumed debt with a fair value of $5 billion"
+          - section: "8"
+            text: "having issued 545 million shares of ExxonMobil common stock having a fair value of $63 billion on the acquisition date and assumed debt with a fair value of $5 billion"
+          - section: "8"
+            text: "we issued 545 million shares of ExxonMobil common stock having a fair value of $ 63 billion on the acquisition date, and assumed debt with a fair value of $ 5 billion"
       - filing: 0000034088-25-000010
         section: "1"
         text: "On May 3, 2024, the Corporation acquired Pioneer Natural Resources Company"
+        also:
+          - section: "7"
+            text: "On May 3, 2024, the Corporation acquired Pioneer Natural Resources Company"
+          - section: "8"
+            text: "The Corporation acquired Pioneer in an all-stock transaction on May 3, 2024"
+          - section: "8"
+            text: "On May 3, 2024, the Corporation acquired Pioneer"
     note: "The 2023 report describes the same deal as not yet closed."
     checked: false
   - id: q023
@@ -233,9 +297,21 @@ questions:
       - filing: 0000200406-26-000016
         section: "7"
         text: "The fiscal year 2025 includes the reversal of approximately $7.0 billion, a significant portion of the previously accrued talc reserve"
+        also:
+          - section: "8"
+            text: "In fiscal year 2025, the Company reversed previously accrued reserves of approximately $ 7.0 billion for the Talc settlement proposal"
+          - section: "8"
+            text: "The fiscal year 2025 includes the reversal of approximately $ 7.0 billion, a significant portion of the previously accrued talc reserve"
       - filing: 0000200406-26-000016
         section: "7"
         text: "The fiscal year 2024 includes charges of approximately $5.1 billion for talc matters"
+        also:
+          - section: "7"
+            text: "The fiscal year 2024 includes charges for talc matters of approximately $5.1 billion"
+          - section: "8"
+            text: "a charge of $ 5.1 billion recorded in fiscal 2024 for the Talc settlement proposal"
+          - section: "8"
+            text: "The fiscal years 2024 and 2023 include charges for talc matters of approximately $ 5.1 billion"
     checked: false
   - id: q024
     kind: comparison
@@ -245,9 +321,15 @@ questions:
       - filing: 0000320193-26-000026
         section: "8"
         text: "| Research and development | 45,765 |"
+        also:
+          - section: "7"
+            text: "| Research and development | $ | 45,765 |"
       - filing: 0001193125-26-323660
         section: "8"
         text: "| Research and development |  | 35,562 |  | 32,488 |"
+        also:
+          - section: "7"
+            text: "| Research and development | $ | 35,562 | $ | 32,488 |"
     note: "Apple's year ended in September 2026 and Microsoft's in June 2026."
     checked: false
   - id: q025
@@ -261,6 +343,9 @@ questions:
       - filing: 0000018230-26-000008
         section: "1"
         text: "we employed about 118,000 full-time persons"
+        also:
+          - section: "1"
+            text: "| Total | 118,000 | 112,900 |"
     note: "The dates differ: June 30, 2026 and December 31, 2025."
     checked: false
   - id: q026
@@ -271,9 +356,17 @@ questions:
       - filing: 0000034088-26-000045
         section: "8"
         text: "| Total revenues and other income |  | 332,238 | 349,585 | 344,582 |"
+        also:
+          - section: "8"
+            text: "| Total consolidated revenues and other income | | | 332,238 |"
       - filing: 0001628280-26-003952
         section: "8"
         text: "| Total revenues | 94,827 |  | 97,690 |  | 96,773 |"
+        also:
+          - section: "7"
+            text: "| Total revenues | $ | 94,827 | $ | 97,690 |"
+          - section: "8"
+            text: "| Total revenues | $ | 94,827 | $ | 97,690 |"
     note: "ExxonMobil's total includes other income."
     checked: false
   - id: q027

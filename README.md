@@ -40,6 +40,21 @@ filings questions   # list the ones still to check by hand, with links to the re
 
 It also confirms that every passage appears word for word in the section it names. A person still has to confirm that each answer is right: open the report, compare, then set `checked: true`.
 
+Reports often say the same thing in several places. `also` lists the other places that prove the answer equally well, and finding any one of them counts.
+
+## Search
+
+Needs Docker and [Ollama](https://ollama.com) running, with the `nomic-embed-text` model pulled.
+
+```powershell
+docker compose up -d             # start Postgres with pgvector
+filings index                    # embed the reports and store them, safe to rerun
+filings search "your question"   # print the closest chunks
+filings score                    # measure search on the test questions
+```
+
+Scores so far are in [eval/results.md](eval/results.md).
+
 ## Tests
 
 ```powershell

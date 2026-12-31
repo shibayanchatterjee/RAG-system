@@ -1,8 +1,7 @@
 """Embed chunks with Ollama and store them in Postgres."""
 
-from collections.abc import Iterator
-
 import time
+from collections.abc import Iterator
 
 import ollama
 import psycopg
