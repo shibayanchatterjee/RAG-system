@@ -10,10 +10,22 @@ from pydantic import BaseModel, model_validator
 from filings_rag.parse import Section
 
 
+class Place(BaseModel):
+    section: str
+    text: str
+
+
 class Passage(BaseModel):
+    """One piece of evidence. Reports repeat themselves, so `also` lists equally good places."""
+
     filing: str
     section: str
     text: str
+    also: list[Place] = []
+
+    @property
+    def places(self) -> list[Place]:
+        return [Place(section=self.section, text=self.text), *self.also]
 
 
 class Question(BaseModel):
@@ -51,8 +63,9 @@ def find_missing_passages(questions: list[Question], sections: list[Section]) ->
     """Describe every passage that is not, word for word, in the section it names."""
     texts = {(s.accession, s.item): squeeze(s.text) for s in sections}
     return [
-        f"{q.id}: not found in {p.filing} section {p.section}: {p.text!r}"
+        f"{q.id}: not found in {p.filing} section {place.section}: {place.text!r}"
         for q in questions
         for p in q.passages
-        if squeeze(p.text) not in texts.get((p.filing, p.section), "")
+        for place in p.places
+        if squeeze(place.text) not in texts.get((p.filing, place.section), "")
     ]

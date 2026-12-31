@@ -5,7 +5,7 @@ import pytest
 from pydantic import ValidationError
 
 from filings_rag.parse import Section
-from filings_rag.questions import Passage, Question, find_missing_passages, load_questions
+from filings_rag.questions import Passage, Place, Question, find_missing_passages, load_questions
 
 QUESTIONS = Path(__file__).parent.parent / "eval" / "questions.yaml"
 
@@ -62,3 +62,10 @@ def test_duplicate_ids_are_rejected(tmp_path):
     path.write_text("questions:\n" + entry * 2)
     with pytest.raises(ValueError, match="Duplicate"):
         load_questions(path)
+
+
+def test_reports_a_wrong_equal_place():
+    section = Section(ticker="T", accession="A", period_end="", item="7", title="", text="22%")
+    question = make_question("22%")
+    question.passages[0].also = [Place(section="7", text="23%")]
+    assert len(find_missing_passages([question], [section])) == 1
