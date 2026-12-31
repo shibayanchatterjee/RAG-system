@@ -7,10 +7,10 @@ from filings_rag.parse import Section
 
 class Chunk(BaseModel):
     ticker: str
-    filing: str       # section.accession
+    filing: str  # section.accession
     period_end: str
-    section: str      # section.item
-    position: int     # 0, 1, 2... within the section
+    section: str  # section.item
+    position: int  # 0, 1, 2... within the section
     text: str
 
 

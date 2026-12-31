@@ -7,8 +7,12 @@ from filings_rag.parse import Section
 def make_section(length: int) -> Section:
     text = "".join(chr(97 + i % 26) for i in range(length))
     return Section(
-        ticker="TEST", accession="0001", period_end="2024-12-31",
-        item="7", title="MD&A", text=text,
+        ticker="TEST",
+        accession="0001",
+        period_end="2024-12-31",
+        item="7",
+        title="MD&A",
+        text=text,
     )
 
 

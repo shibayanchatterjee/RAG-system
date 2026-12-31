@@ -5,7 +5,7 @@ from statistics import mean
 
 from pydantic import BaseModel
 
-from filings_rag.questions import Question, squeeze
+from filings_rag.questions import Passage, Question, squeeze
 from filings_rag.search import Hit
 
 
@@ -23,14 +23,18 @@ def score_question(question: Question, hits: list[Hit]) -> SearchScore:
     filings = {h.filing for h in hits}
     sections = {(h.filing, h.section) for h in hits}
 
-    def text_found(p) -> bool:
-        return any(h.filing == p.filing and squeeze(p.text) in squeeze(h.text) for h in hits)
+    def section_found(p: Passage) -> bool:
+        return any((p.filing, place.section) in sections for place in p.places)
+
+    def text_found(p: Passage) -> bool:
+        texts = [squeeze(h.text) for h in hits if h.filing == p.filing]
+        return any(squeeze(place.text) in text for place in p.places for text in texts)
 
     return SearchScore(
         id=question.id,
         kind=question.kind,
         filing=mean(p.filing in filings for p in question.passages),
-        section=mean((p.filing, p.section) in sections for p in question.passages),
+        section=mean(section_found(p) for p in question.passages),
         passage=mean(text_found(p) for p in question.passages),
     )
 
