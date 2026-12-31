@@ -13,6 +13,8 @@ class Settings(BaseSettings):
 
     edgar_identity: str = ""
     data_dir: Path = Path("data")
+    database_url: str = "postgresql://filings:filings@127.0.0.1:5432/filings"
+    embed_model: str = "nomic-embed-text"
 
     @property
     def raw_dir(self) -> Path:

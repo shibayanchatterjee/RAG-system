@@ -1,6 +1,7 @@
 """Command line: `filings download`, then `filings parse`."""
 
 from pathlib import Path
+from filings_rag.index import index as run_index
 
 import typer
 
@@ -86,3 +87,10 @@ def questions(path: Path = Path("eval/questions.yaml")) -> None:
         typer.echo(f"PROBLEM {line}", err=True)
     if missing:
         raise typer.Exit(1)
+
+@app.command()
+def index() -> None:
+    """Embed chunks with Ollama and store them in Postgres."""
+    settings = Settings()
+    for line in run_index(settings):
+        typer.echo(line)
