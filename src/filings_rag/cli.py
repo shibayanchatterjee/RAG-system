@@ -2,6 +2,8 @@
 
 from pathlib import Path
 from filings_rag.index import index as run_index
+from filings_rag.search import search as run_search
+from filings_rag.score import format_table, score_search
 
 import typer
 
@@ -94,3 +96,24 @@ def index() -> None:
     settings = Settings()
     for line in run_index(settings):
         typer.echo(line)
+
+@app.command()
+def search(question: str, k: int = 5) -> None:
+    """Print the chunks closest in meaning to a question."""
+    for hit in run_search(question, Settings(), k):
+        typer.echo(f"\n{hit.score:.3f} {hit.ticker} {hit.period_end} Item {hit.section}")
+        typer.echo(f"  {' '.join(hit.text.split())[:300]}")
+
+@app.command()
+def score(path: Path = Path("eval/questions.yaml"), k: int = 5) -> None:
+    """Measure how often search finds the evidence for the test questions."""
+    settings = Settings()
+    items = load_questions(path)
+    scores = score_search(items, lambda question: run_search(question, settings, k))
+
+    typer.echo(format_table(scores))
+    typer.echo(f"\nPassage not found in the top {k}:")
+    for s in scores:
+        if s.passage < 1:
+            typer.echo(f"  {s.id} filing {s.filing:.0%}, section {s.section:.0%}, passage {s.passage:.0%}")
+    typer.echo(f"\n{sum(q.checked for q in items)} of {len(items)} questions checked by hand")
